@@ -1,0 +1,4 @@
+# Berkas build Next bersidik: isinya tidak pernah berubah untuk nama yang sama.
+<FilesMatch "\.gz$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>

@@ -1,0 +1,54 @@
+# Situs statis Portal Formasi CASN 2026 (K-094), ditulis apps/web/scripts/kemas-keluaran.ts. Jangan diedit di hosting.
+# Berkas teks disimpan terkompresi (*.gz) dan disajikan dengan Content-Encoding gzip.
+Options -Indexes -ExecCGI -MultiViews
+DirectoryIndex index.html.gz index.html
+ErrorDocument 404 /404.html.gz
+
+# Tidak ada kode yang dijalankan server. Skrip apa pun ditolak, bukan dieksekusi.
+<FilesMatch "\.(php[0-9]?|phtml|phar|pl|py|cgi|sh|asp|aspx|jsp)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+# /formasi/abc -> /formasi/abc.html.gz
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html.gz -f
+RewriteRule ^(.+)$ $1.html.gz [L]
+# /data/x.json -> /data/x.json.gz, /_next/static/x.js -> /_next/static/x.js.gz, dan seterusnya
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.gz -f
+RewriteRule ^(.+)$ $1.gz [L]
+
+<FilesMatch "\.gz$">
+  Header set Content-Encoding gzip
+  Header append Vary Accept-Encoding
+</FilesMatch>
+<FilesMatch "\.html\.gz$">
+  ForceType "text/html; charset=utf-8"
+  # HTML boleh disimpan cache (termasuk NGINX hosting) paling lama 5 menit, supaya pembaruan data cepat terlihat.
+  Header set Cache-Control "public, max-age=300"
+</FilesMatch>
+<FilesMatch "\.txt\.gz$">
+  ForceType "text/plain; charset=utf-8"
+  Header set Cache-Control "public, max-age=300"
+</FilesMatch>
+<FilesMatch "\.js\.gz$">
+  ForceType "application/javascript; charset=utf-8"
+</FilesMatch>
+<FilesMatch "\.css\.gz$">
+  ForceType "text/css; charset=utf-8"
+</FilesMatch>
+<FilesMatch "\.json\.gz$">
+  ForceType "application/json; charset=utf-8"
+  Header set Cache-Control "public, max-age=60"
+</FilesMatch>
+# Berkas data bersidik (nama memuat hash isi) tidak pernah berubah isinya.
+<FilesMatch "-[0-9a-f]{16}\.json\.gz$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.svg\.gz$">
+  ForceType "image/svg+xml"
+</FilesMatch>
