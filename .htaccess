@@ -1,6 +1,8 @@
 # Situs statis Portal Formasi CASN 2026 (K-094), ditulis apps/web/scripts/kemas-keluaran.ts. Jangan diedit di hosting.
 # Berkas teks disimpan terkompresi (*.gz) dan disajikan dengan Content-Encoding gzip.
 Options -Indexes -ExecCGI -MultiViews
+# Ekspor Next membuat folder bernama sama dengan halaman (metodologi/); tanpa ini Apache mengalihkan /metodologi ke /metodologi/.
+DirectorySlash Off
 DirectoryIndex index.html.gz index.html
 ErrorDocument 404 /404.html.gz
 
